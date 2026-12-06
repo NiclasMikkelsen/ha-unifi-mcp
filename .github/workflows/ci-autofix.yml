@@ -1,0 +1,29 @@
+name: CI autofix
+
+# Anropar det delade flödet i agent-ci. Ändra det där, inte här.
+# Listan under `workflows` är namnen på repots egna flöden (workflow_run tillåter
+# inga jokertecken). scripts/rollout-autofix.sh skriver den här filen och
+# håller listan i takt.
+
+on:
+  workflow_run:
+    workflows: ["Secrets scan", "Validate"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    # Följer main med flit; en rättelse i agent-ci slår igenom direkt.
+    uses: NiclasMikkelsen/agent-ci/.github/workflows/ci-autofix.yml@main
+    with:
+      run-id: ${{ github.event.workflow_run.id }}
+    secrets:
+      LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+      LINEAR_TEAM_KEY: ${{ secrets.LINEAR_TEAM_KEY }}
+      LOKI_URL: ${{ secrets.LOKI_URL }}
+      LOKI_USER: ${{ secrets.LOKI_USER }}
+      LOKI_TOKEN: ${{ secrets.LOKI_TOKEN }}
