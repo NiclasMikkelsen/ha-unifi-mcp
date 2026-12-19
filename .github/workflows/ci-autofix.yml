@@ -15,12 +15,29 @@ permissions:
   contents: read
   issues: write
 
+# Dedupe: en triage i taget per uppströms-flöde; burst-körningar för samma
+# flöde köar som mest en väntande i stället för att alla kör (2026-12-19:
+# samma commit upp till 13x, Actions-minuter 100%, 84 felmejl).
+concurrency:
+  group: ci-autofix-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+
 jobs:
   triage:
+    # Bara standardgrenen och meningsfulla slutsatser. PR-grenar och
+    # cancelled/skipped ska inte ens starta ett jobb (scriptet ignorerade
+    # dem först efter att en runner redan bränts).
+    if: >-
+      github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+      contains(fromJSON('["success", "failure", "timed_out", "startup_failure"]'),
+               github.event.workflow_run.conclusion)
     # Följer main med flit; en rättelse i agent-ci slår igenom direkt.
     uses: NiclasMikkelsen/agent-ci/.github/workflows/ci-autofix.yml@main
     with:
       run-id: ${{ github.event.workflow_run.id }}
+      # Self-hosted via CI_RUNNER som övriga flöden; ubuntu-latest
+      # (GitHub-hosted) tog slut på minuter 2026-12-19.
+      runner: ${{ vars.CI_RUNNER || '"ubuntu-latest"' }}
     secrets:
       LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
       LINEAR_TEAM_KEY: ${{ secrets.LINEAR_TEAM_KEY }}
