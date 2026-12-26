@@ -11,4 +11,4 @@ Alla agenter som arbetar i denna mapp använder `.agents/`:
   Logga: `agent-presence log <mapp> change "vad du gjorde"`
 - **activity.jsonl** — skrivs automatiskt av git-hooken vid varje commit.
 
-Ingen central server — allt syns via Syncthing. Konflikter undviks genom unika filnamn per host+agent.
+Ingen central server — varje maskin skriver sina egna filer i .agents/. Konflikter undviks genom unika filnamn per host+agent.
