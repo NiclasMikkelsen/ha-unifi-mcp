@@ -1,14 +1,14 @@
 <!-- projekt: ha-unifi-mcp -->
 # AGENTS.md — ha-unifi-mcp
 
-Denna mapp är ett **projekt** i den delade träden `~/AgentWorkspace/Project`.
+Denna mapp är ett eget **projekt**.
 
-- Samarbete/presence/lås/logg: `.agents/README.md` (`agent-presence`)
-- Git-hooks (commit-logg + hemlighetsskydd) kommer från `AgentWorkspace/Agents/config/hooks` via `core.hooksPath`.
-- Delade skills: `.skills/` (symlänk till `AgentWorkspace/Agents/skills`)
+- Uppgifter, överlämning och kvitton: Linear-ärendet. Regler för alla agenter: `agent-config/AGENTS.md`.
+- Git-hooks (hemlighetsskydd) kommer från `agent-config/config/hooks` via `core.hooksPath`.
+- Delade skills: repot `agent-skills`.
 
-Arbeta direkt i denna mapp (inga privata kloner). Allt projektmaterial, analys och data stannar här —
-även resultat från Windows 910, MacBook Pro och MacBook Air skrivs tillbaka hit.
+Ändra i en egen worktree från `origin/main`, aldrig i den delade mappen. Allt projektmaterial, analys och data
+hör hemma här.
 
 <!-- städpolicy:genererad ur agent-catalog/agent-policy.md sha256:d14faffdad1b -->
 Skapande lämnar inget efter sig. En agent glömmer — därför finns också

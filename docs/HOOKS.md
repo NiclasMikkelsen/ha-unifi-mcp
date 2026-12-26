@@ -23,12 +23,9 @@
 ## Underhåll
 
 - Hooks uppdateras via `.github/workflows/`.
-- Agent-aktivitet loggas i `.agents/activity.jsonl`.
-- Tasks och handoff i `.agents/tasks.jsonl`.
 
 ## Checklista
 
 - [ ] pre-commit hook konfigurerad (secrets-scan)
 - [ ] validate-workflow finns
 - [ ] secrets-scan-workflow finns
-- [ ] .agents/README.md uppdaterad
